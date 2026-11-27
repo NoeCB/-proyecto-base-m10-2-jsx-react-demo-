@@ -20,7 +20,7 @@ export default function ExpresionesYEstilos() {
   const [precioBase, setPrecioBase] = useState(100);
   const [tipoIva, setTipoIva] = useState(0.21);
   const [descuento, setDescuento] = useState(0);
-  const [colorDestacado, setColorDestacado] = useState('#38bdf8');
+  const [colorDestacado, setColorDestacado] = useState('#B37AD4');
 
   const manejarCambioDescuento = (e) => {
     const valor = Number(e.target.value);
@@ -148,14 +148,14 @@ export default function ExpresionesYEstilos() {
           </p>
 
           <div className="btn-row">
-            <button type="button" className="btn" onClick={() => setColorDestacado('#38bdf8')}>
-              Azul Cyan
+            <button type="button" className="btn" onClick={() => setColorDestacado('#B37AD4')}>
+              Morado Verbena
             </button>
-            <button type="button" className="btn" style={{ backgroundColor: '#059669' }} onClick={() => setColorDestacado('#10b981')}>
+            <button type="button" className="btn" style={{ background: '#059669' }} onClick={() => setColorDestacado('#10b981')}>
               Verde Esmeralda
             </button>
-            <button type="button" className="btn" style={{ backgroundColor: '#d97706' }} onClick={() => setColorDestacado('#f59e0b')}>
-              Ámbar
+            <button type="button" className="btn" style={{ background: '#7997E6' }} onClick={() => setColorDestacado('#7997E6')}>
+              Periwinkle
             </button>
           </div>
         </div>

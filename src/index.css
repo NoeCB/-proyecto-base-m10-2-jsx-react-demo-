@@ -1,40 +1,67 @@
+/* ============================================================================
+   BENTO GRID UI & PALETA PHLOX / VERBENA / PERIWINKLE / PHTHALO BLUE
+   - Phlox:        #CAA9F3
+   - Verbena:      #B37AD4
+   - Periwinkle:   #7997E6
+   - Atlantis:     #206ABC
+   - Phthalo Blue: #0E155E
+   ============================================================================ */
+
 :root,
 .theme-dark {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-alt: #0b1220;
-  --border: #334155;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --primary: #38bdf8;
-  --primary-dark: #0284c7;
-  --green: #10b981;
-  --amber: #f59e0b;
-  --red: #ef4444;
-  --purple: #a78bfa;
-  --header-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  --input-bg: #0f172a;
-  --code-bg: #0f172a;
-  --code-text: #7dd3fc;
+  --bg: #0b0e2a;
+  --bg-glow: radial-gradient(circle at 18% 12%, rgba(179, 122, 212, 0.25) 0%, transparent 45%),
+             radial-gradient(circle at 85% 20%, rgba(121, 151, 230, 0.2) 0%, transparent 48%),
+             radial-gradient(circle at 50% 90%, rgba(32, 106, 188, 0.18) 0%, transparent 55%);
+  --dot-color: rgba(202, 169, 243, 0.12);
+  --surface: rgba(20, 26, 79, 0.78);
+  --surface-alt: rgba(14, 21, 94, 0.65);
+  --border: rgba(202, 169, 243, 0.22);
+  --border-strong: rgba(202, 169, 243, 0.45);
+  --text: #f8f5ff;
+  --muted: #c4b5fd;
+  --primary: #CAA9F3;       /* Phlox */
+  --primary-dark: #9b5de5;  /* Deep Verbena */
+  --accent: #B37AD4;        /* Verbena */
+  --periwinkle: #7997E6;    /* Periwinkle */
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --purple: #CAA9F3;
+  --header-bg: linear-gradient(135deg, rgba(30, 27, 94, 0.92) 0%, rgba(14, 21, 94, 0.88) 55%, rgba(68, 36, 114, 0.85) 100%);
+  --input-bg: rgba(11, 14, 42, 0.85);
+  --code-bg: rgba(202, 169, 243, 0.14);
+  --code-text: #e9d5ff;
+  --bento-shadow: 0 18px 40px -14px rgba(6, 8, 30, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  --box-shadow: 0 10px 26px -10px rgba(7, 10, 35, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
 
 .theme-light {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-alt: #f1f5f9;
-  --border: #cbd5e1;
-  --text: #0f172a;
-  --muted: #475569;
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
+  --bg: #f5f0ff;
+  --bg-glow: radial-gradient(circle at 15% 10%, rgba(202, 169, 243, 0.42) 0%, transparent 45%),
+             radial-gradient(circle at 88% 18%, rgba(179, 122, 212, 0.28) 0%, transparent 45%),
+             radial-gradient(circle at 50% 95%, rgba(121, 151, 230, 0.25) 0%, transparent 50%);
+  --dot-color: rgba(147, 51, 234, 0.11);
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-alt: #faf7ff;
+  --border: rgba(179, 122, 212, 0.32);
+  --border-strong: rgba(147, 51, 234, 0.48);
+  --text: #1e1338;
+  --muted: #5b4682;
+  --primary: #8b3dff;       /* Vibrant Purple for Light Mode */
+  --primary-dark: #7c3aed;  /* Deep Purple */
+  --accent: #B37AD4;        /* Verbena */
+  --periwinkle: #7997E6;
   --green: #059669;
   --amber: #d97706;
   --red: #dc2626;
-  --purple: #7c3aed;
-  --header-bg: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  --purple: #9333ea;
+  --header-bg: linear-gradient(135deg, #ffffff 0%, #f3e8ff 55%, #e9d5ff 100%);
   --input-bg: #ffffff;
-  --code-bg: #e2e8f0;
-  --code-text: #0369a1;
+  --code-bg: #f3e8ff;
+  --code-text: #6b21a8;
+  --bento-shadow: 0 18px 38px -12px rgba(124, 58, 237, 0.14), 0 4px 14px -4px rgba(179, 122, 212, 0.12), inset 0 1px 0 0 #ffffff;
+  --box-shadow: 0 10px 24px -8px rgba(124, 58, 237, 0.1), inset 0 1px 0 0 #ffffff;
 }
 
 * {
@@ -44,7 +71,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -53,171 +80,235 @@ body {
 
 .app-container {
   background-color: var(--bg);
+  background-image:
+    var(--bg-glow),
+    radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 22px 22px;
   color: var(--text);
   min-height: 100vh;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .layout {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.75rem 1.5rem 2.5rem;
 }
 
+/* Header estilo Hero Bento Tile */
 .header {
   background: var(--header-bg);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.4rem 1.8rem;
-  margin-bottom: 1.25rem;
+  border-radius: 24px;
+  padding: 1.65rem 2rem;
+  margin-bottom: 1.35rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  box-shadow: var(--bento-shadow);
+  position: relative;
+  overflow: hidden;
 }
 
 .header h1 {
-  font-size: 1.55rem;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--primary);
 }
 
 .header p {
   color: var(--muted);
   font-size: 0.95rem;
+  margin-top: 0.2rem;
 }
 
 .pill {
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(179, 122, 212, 0.18);
   color: var(--primary);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  padding: 0.38rem 0.9rem;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
+/* Navegación Bento Dock */
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.4rem;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  padding: 0.55rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--box-shadow);
 }
 
 .tab-btn {
-  background: var(--surface);
+  background: transparent;
   color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0.7rem 0.95rem;
+  border-radius: 14px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.15s ease;
+  font-size: 0.88rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
 }
 
 .tab-btn:hover {
-  border-color: var(--primary);
+  background: var(--surface-alt);
+  border-color: var(--border);
   color: var(--text);
+  transform: translateY(-1px);
 }
 
 .tab-btn.active {
-  background: var(--primary-dark);
-  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #B37AD4 100%);
+  border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(147, 51, 234, 0.55);
 }
 
+/* Contenedor Principal Bento */
 .card {
   background: var(--surface);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin-bottom: 1.15rem;
+  border-radius: 26px;
+  padding: 1.85rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--bento-shadow);
 }
 
 .card h2 {
-  font-size: 1.25rem;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--primary);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .card h3 {
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--text);
-  margin: 1rem 0 0.4rem;
+  margin: 0.25rem 0 0.65rem;
 }
 
 .subtitle {
   color: var(--muted);
-  font-size: 0.93rem;
-  margin-bottom: 1rem;
+  font-size: 0.94rem;
+  margin-bottom: 1.35rem;
 }
 
+/* Bento Grid Layouts */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.15rem;
 }
 
+/* Tarjetas Bento Individuales */
 .box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: var(--box-shadow);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
 }
 
 .box-success {
-  border-left: 4px solid var(--green);
+  border-top: 3px solid var(--primary);
 }
 
 .box-warn {
-  border-left: 4px solid var(--amber);
+  border-top: 3px solid var(--accent);
 }
 
 .box-danger {
-  border-left: 4px solid var(--red);
+  border-top: 3px solid var(--periwinkle);
 }
 
 .code-inline {
   background: var(--code-bg);
   color: var(--code-text);
-  padding: 0.15rem 0.45rem;
-  border-radius: 5px;
+  padding: 0.18rem 0.5rem;
+  border-radius: 8px;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  border: 1px solid var(--border);
 }
 
+/* Botones con estética Bento Purple */
 .btn {
-  background: var(--primary-dark);
-  color: #fff;
-  border: none;
-  padding: 0.52rem 0.95rem;
-  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #B37AD4 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.58rem 1.08rem;
+  border-radius: 12px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.88rem;
-  transition: opacity 0.15s;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 6px 16px -5px rgba(147, 51, 234, 0.45);
 }
 
-.btn:hover {
-  opacity: 0.9;
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(147, 51, 234, 0.6);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: #334155;
+  background: linear-gradient(135deg, #4c3b78 0%, #31255a 100%);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.theme-light .btn-secondary {
+  background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
   color: #ffffff;
 }
 
-.btn-danger {
-  background: #b91c1c;
+.btn-theme-toggle {
+  background: linear-gradient(135deg, #7c3aed 0%, #B37AD4 100%);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -5px rgba(225, 29, 72, 0.4);
 }
 
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
 .input {
@@ -225,30 +316,32 @@ body {
   background: var(--input-bg);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  padding: 0.62rem 0.85rem;
   font-size: 0.92rem;
-  margin-top: 0.35rem;
+  margin-top: 0.38rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input:focus {
   outline: none;
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(179, 122, 212, 0.22);
 }
 
 .list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  margin-top: 0.75rem;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
 }
 
 .list-item {
-  background: var(--surface-alt);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  padding: 0.78rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -257,37 +350,41 @@ body {
 
 .badge {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
 }
 
 .badge-ok {
-  background: rgba(16, 185, 129, 0.18);
-  color: #34d399;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .badge-fail {
-  background: rgba(239, 68, 68, 0.18);
-  color: #f87171;
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .file-hint {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   font-size: 0.84rem;
   color: var(--muted);
   border-top: 1px dashed var(--border);
-  padding-top: 0.75rem;
+  padding-top: 0.85rem;
 }
 
 .footer {
   margin-top: 1.5rem;
-  padding: 1.15rem 1.5rem;
+  padding: 1.25rem 1.5rem;
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 20px;
   text-align: center;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+  box-shadow: var(--box-shadow);
 }

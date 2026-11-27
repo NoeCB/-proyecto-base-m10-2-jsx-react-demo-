@@ -39,15 +39,15 @@ export default function App() {
             <span className="pill">React 18 + Vite</span>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-theme-toggle"
               onClick={() => setModoOscuro((prev) => !prev)}
             >
-              {modoOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro'}
+              {modoOscuro ? 'Modo Claro' : 'Modo Oscuro'}
             </button>
           </div>
         </header>
 
-        {/* Navegación generada dinámicamente con .map() y key única */}
+        {/* Navegación Bento generada dinámicamente con .map() y key única */}
         <nav className="tabs" aria-label="Temas de JSX">
           {SECCIONES.map((sec) => (
             <button
