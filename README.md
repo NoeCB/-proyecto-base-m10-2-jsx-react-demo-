@@ -19,6 +19,10 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
   - Añadido `<select>` en `src/components/02_ExpresionesYEstilos.jsx` para seleccionar el tipo de IVA: General (21%), Reducido (10%) y Superreducido (4%).
   - Añadido campo numérico controlado para aplicar un descuento comercial (%) entre 0 y 50.
   - Mostrado el desglose completo con 2 decimales (Precio Base, Importe Descontado, Base Imponible, Cuota de IVA y Total Final) y resaltado del precio final en verde mediante `style={{ ... }}` cuando el descuento es mayor que 0.
+- **Ticket 04 — Corrección de Bug de Producción ("La Trampa del 0") y Estado Vacío:**
+  - Corregida la expresión `notificaciones && ...` por `notificaciones > 0 && ...` en `src/components/03_RenderizadoCondicional.jsx` para evitar que se pinte un `0` suelto en pantalla.
+  - Añadido botón `"Marcar todas como leídas"` que reinicia el contador a `0` y permanece deshabilitado (`disabled={notificaciones === 0}`) cuando no hay avisos.
+  - Mostrado el mensaje informativo `"Estás al día. No tienes notificaciones pendientes"` cuando `notificaciones === 0`.
 
 ## Puesta en marcha rápida
 

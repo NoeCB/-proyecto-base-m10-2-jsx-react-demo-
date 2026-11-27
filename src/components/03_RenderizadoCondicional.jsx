@@ -47,8 +47,14 @@ export default function RenderizadoCondicional() {
         <button type="button" className="btn" onClick={() => setNotificaciones((n) => n + 1)}>
           +1 Notificación ({notificaciones})
         </button>
-        <button type="button" className="btn btn-danger" onClick={() => setNotificaciones(0)}>
-          Poner a 0
+        {/* Ticket 04.2: Botón "Marcar todas como leídas" que pone el contador a 0 y se deshabilita cuando notificaciones === 0 */}
+        <button
+          type="button"
+          className="btn btn-danger"
+          disabled={notificaciones === 0}
+          onClick={() => setNotificaciones(0)}
+        >
+          Marcar todas como leídas
         </button>
       </div>
 
@@ -66,27 +72,26 @@ export default function RenderizadoCondicional() {
           </p>
         </div>
 
-        {/* 3. OPERADOR && — COMPARATIVA CON Y SIN LA TRAMPA DEL 0 */}
-        <div className="box box-danger">
-          <h3>Demostración en vivo: la Trampa del 0</h3>
-          <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginBottom: '0.5rem' }}>
-            Pon el contador a <strong>0</strong> y observa la diferencia entre ambos bloques:
+        {/* 3. OPERADOR && — TRAMPA DEL 0 CORREGIDA Y ESTADO VACÍO (Ticket 04) */}
+        <div className="box box-success">
+          <h3>Gestión de Avisos (Trampa del 0 Corregida)</h3>
+          <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginBottom: '0.5rem' }}>
+            Expresión booleana segura (<code className="code-inline">notificaciones &gt; 0 &amp;&amp; ...</code>):
           </p>
 
-          <p>
-            <strong>Incorrecto</strong> (<code className="code-inline">notificaciones &amp;&amp; ...</code>):{' '}
-            {/* BUG INTENCIONADO CON FINES DIDÁCTICOS: cuando vale 0, pinta "0" */}
-            <span style={{ color: '#f87171', fontWeight: 'bold' }}>
-              {notificaciones && <span>Tienes {notificaciones} avisos</span>}
-            </span>
-          </p>
+          {/* Ticket 04.1: Expresión corregida para que nunca se pinte un 0 suelto en pantalla */}
+          {notificaciones > 0 && (
+            <p style={{ color: '#34d399', fontWeight: 'bold' }}>
+              Tienes {notificaciones} avisos
+            </p>
+          )}
 
-          <p style={{ marginTop: '0.4rem' }}>
-            <strong>Correcto</strong> (<code className="code-inline">notificaciones &gt; 0 &amp;&amp; ...</code>):{' '}
-            <span style={{ color: '#34d399', fontWeight: 'bold' }}>
-              {notificaciones > 0 && <span>Tienes {notificaciones} avisos</span>}
-            </span>
-          </p>
+          {/* Ticket 04.3: Cuando notificaciones === 0, mostrar mensaje informativo */}
+          {notificaciones === 0 && (
+            <p style={{ color: 'var(--muted)', fontWeight: 600 }}>
+              Estás al día. No tienes notificaciones pendientes
+            </p>
+          )}
         </div>
       </div>
 
