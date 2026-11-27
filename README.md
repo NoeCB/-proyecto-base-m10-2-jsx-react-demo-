@@ -2,16 +2,16 @@
 
 Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresarial a partir del backlog de mejoras del sprint.
 
-- **Autor/a:** Noe CB
-- **Módulo:** Desarrollo de Interfaces (M10.2 JSX con React)
-- **Repositorio GitHub:** [https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-](https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-)
+- **Autor/a:** Noelia Cantador
+- **Módulo:** Desarrollo de Interfaces
 - **Aplicación desplegada (Vercel):** [https://proyecto-base-m10-2-jsx-react-demo-2trrqzb15.vercel.app/](https://proyecto-base-m10-2-jsx-react-demo-2trrqzb15.vercel.app/)
+- **Repositorio GitHub:** [https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-](https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-)
 
 ## Resumen de Mejoras Implementadas
 
 - **Ticket 01 — Identidad Corporativa y Selector de Tema (Claro / Oscuro):**
   - Añadido botón en el `<header>` de `src/App.jsx` para alternar dinámicamente entre modo oscuro (`theme-dark`) y modo claro (`theme-light`) cambiando la clase CSS en el contenedor principal (`src/index.css`).
-  - Añadido un `<footer>` corporativo al final de la aplicación con el nombre completo, el módulo y el año actual calculado dinámicamente con JavaScript (`{new Date().getFullYear()}`).
+  - Añadido un `<footer>` corporativo al final de la aplicación con el nombre completo (**Noelia Cantador**), el módulo (**Desarrollo de Interfaces**) y el año actual calculado dinámicamente con JavaScript (`{new Date().getFullYear()}`).
 - **Ticket 02 — Validación Reactiva de Formulario:**
   - Vinculado el `<input id="campo-alumno" />` de `src/components/01_SintaxisYFragmentos.jsx` a un estado controlado con `useState`.
   - Añadida validación en tiempo real que muestra un mensaje de error en rojo con `role="alert"` cuando el campo tiene entre 1 y 2 caracteres, y un saludo personalizado (`"Bienvenido/a al portal, [Nombre]"`) cuando tiene 3 o más caracteres.
@@ -38,6 +38,10 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Ticket 09 — Componente Reutilizable de Cuadro de Mando (KPIs):**
   - Creado el componente `<ResumenKPIs alumnos={...} />` en `src/components/ResumenKPIs.jsx` e integrado en `src/components/06_DemoIntegradora.jsx`.
   - Muestra 3 tarjetas resumen calculadas dinámicamente sobre la lista actual: Total de alumnos, Nota media del grupo (2 decimales) y Porcentaje de aprobados (%), actualizándose automáticamente al añadir alumnos o aplicar filtros.
+- **Ticket 10 — Persistencia en `localStorage` y Calidad de Producción:**
+  - Guardado automático de la lista de expedientes en `localStorage` y carga inicial al arrancar la aplicación en `src/components/06_DemoIntegradora.jsx`.
+  - Añadido botón `"Restablecer datos iniciales"` que elimina la clave de `localStorage` y recupera los 3 expedientes originales.
+  - Verificado que la aplicación está libre de errores y warnings de React (`key`) y que `npm run build` compila limpiamente para producción.
 
 ## Puesta en marcha rápida
 

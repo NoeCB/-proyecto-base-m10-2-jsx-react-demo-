@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ResumenKPIs from './ResumenKPIs.jsx';
 
 // ============================================================================
@@ -10,7 +10,10 @@ import ResumenKPIs from './ResumenKPIs.jsx';
 // - Renderizado condicional (ternario + && booleano seguro)
 // - Listas con .map() y key única estable
 // - Comunicación mediante props y composición de componentes (<ResumenKPIs />)
+// - Persistencia en localStorage (Ticket 10)
 // ============================================================================
+
+const STORAGE_KEY = 'm10_2_expedientes_dam2';
 
 const EXPEDIENTES_INICIALES = [
   { id: 101, nombre: 'Lucía Serrano', nota: 8.7, modulos: ['DI', 'PSP', 'AD'] },
@@ -56,8 +59,28 @@ function TarjetaExpediente({ alumno, seleccionado, onSeleccionar }) {
 }
 
 export default function DemoIntegradora() {
-  // Ticket 08.1: Convertir el array constante EXPEDIENTES en un estado gestionado con useState
-  const [expedientes, setExpedientes] = useState(EXPEDIENTES_INICIALES);
+  // Ticket 08.1 & Ticket 10.1: Estado gestionado con useState y cargado desde localStorage al iniciar
+  const [expedientes, setExpedientes] = useState(() => {
+    try {
+      const datosGuardados = localStorage.getItem(STORAGE_KEY);
+      if (datosGuardados) {
+        const parseados = JSON.parse(datosGuardados);
+        if (Array.isArray(parseados)) return parseados;
+      }
+    } catch {
+      // Si ocurre algún error leyendo localStorage, se usan los iniciales
+    }
+    return EXPEDIENTES_INICIALES;
+  });
+
+  // Ticket 10.1: Guardar automáticamente la lista de expedientes en localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(expedientes));
+    } catch {
+      // Ignorar errores de almacenamiento
+    }
+  }, [expedientes]);
 
   const [soloAprobados, setSoloAprobados] = useState(false);
   const [busquedaNombre, setBusquedaNombre] = useState('');
@@ -103,6 +126,17 @@ export default function DemoIntegradora() {
     setNuevaNota('');
     setNuevosModulos('');
     setErrorFormulario('');
+  };
+
+  // Ticket 10.2: Botón "Restablecer datos iniciales" que borra la clave de localStorage y recupera los 3 expedientes originales
+  const restablecerDatosIniciales = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignorar errores de localStorage
+    }
+    setExpedientes(EXPEDIENTES_INICIALES);
+    setSeleccionado(null);
   };
 
   // Ticket 07.1 & 07.2: Filtrado por nombre (combinable con "Solo aprobados") y ordenación
@@ -195,6 +229,14 @@ export default function DemoIntegradora() {
           <div className="btn-row">
             <button type="submit" className="btn">
               Añadir expediente
+            </button>
+            {/* Ticket 10.2: Botón "Restablecer datos iniciales" */}
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={restablecerDatosIniciales}
+            >
+              Restablecer datos iniciales
             </button>
           </div>
         </form>

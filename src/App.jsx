@@ -69,7 +69,7 @@ export default function App() {
         {/* Ticket 01: Pie de página corporativo con año actual dinámico */}
         <footer className="footer">
           <p>
-            <strong>Noe CB</strong> · Módulo: <strong>Desarrollo de Interfaces (M10.2 JSX con React)</strong> · {new Date().getFullYear()}
+            <strong>Noelia Cantador</strong> · Módulo: <strong>Desarrollo de Interfaces</strong> · {new Date().getFullYear()}
           </p>
         </footer>
       </div>
