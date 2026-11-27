@@ -29,6 +29,9 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Ticket 06 — Auditoría de Eventos y Banco de Pruebas XSS:**
   - Sustituido el indicador único por un historial de los últimos 5 eventos en `src/components/05_EventosYSeguridadXSS.jsx` renderizado con `.map()` y `key` única.
   - Añadido botón `"Limpiar historial"` y 3 botones de `"Cargar payload XSS de prueba"` con distintos vectores HTML/JS maliciosos para comprobar el escapado automático de JSX.
+- **Ticket 07 — Buscador y Ordenación en el Panel de Expedientes:**
+  - Añadido buscador de texto en `src/components/06_DemoIntegradora.jsx` para filtrar alumnos por nombre en combinación con el filtro `"Solo aprobados"`.
+  - Añadido `<select>` de ordenación con las opciones: Nota (mayor a menor), Nota (menor a mayor) y Nombre (A–Z), además del estado vacío `"No se encontraron expedientes con esos criterios"`.
 
 ## Puesta en marcha rápida
 

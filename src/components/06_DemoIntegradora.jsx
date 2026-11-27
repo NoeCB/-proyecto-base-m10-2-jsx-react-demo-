@@ -24,7 +24,7 @@ function TarjetaExpediente({ alumno, seleccionado, onSeleccionar }) {
     <article
       className="box"
       style={{
-        borderColor: seleccionado ? '#38bdf8' : '#334155',
+        borderColor: seleccionado ? '#38bdf8' : 'var(--border)',
         borderWidth: seleccionado ? '2px' : '1px'
       }}
     >
@@ -56,11 +56,23 @@ function TarjetaExpediente({ alumno, seleccionado, onSeleccionar }) {
 
 export default function DemoIntegradora() {
   const [soloAprobados, setSoloAprobados] = useState(false);
+  const [busquedaNombre, setBusquedaNombre] = useState('');
+  const [orden, setOrden] = useState('nota-desc');
   const [seleccionado, setSeleccionado] = useState(null);
 
-  const listaFiltrada = soloAprobados
-    ? EXPEDIENTES.filter((a) => a.nota >= 5)
-    : EXPEDIENTES;
+  // Ticket 07.1 & 07.2: Filtrado por nombre (combinable con "Solo aprobados") y ordenación
+  const termino = busquedaNombre.trim().toLowerCase();
+
+  const listaFiltrada = EXPEDIENTES
+    .filter((a) => (soloAprobados ? a.nota >= 5 : true))
+    .filter((a) => a.nombre.toLowerCase().includes(termino))
+    .slice()
+    .sort((a, b) => {
+      if (orden === 'nota-desc') return b.nota - a.nota;
+      if (orden === 'nota-asc') return a.nota - b.nota;
+      if (orden === 'nombre-az') return a.nombre.localeCompare(b.nombre, 'es');
+      return 0;
+    });
 
   return (
     <>
@@ -70,32 +82,79 @@ export default function DemoIntegradora() {
           Composición de componentes reutilizables aplicando todas las reglas de JSX.
         </p>
 
-        <div className="btn-row" style={{ marginBottom: '1rem', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setSoloAprobados((prev) => !prev)}
-          >
-            {soloAprobados ? 'Mostrar todos los alumnos' : 'Filtrar solo aprobados (>= 5)'}
-          </button>
-
-          {seleccionado && (
-            <span className="pill">
-              Seleccionado: {seleccionado.nombre} (ID #{seleccionado.id})
-            </span>
-          )}
-        </div>
-
-        <div className="grid-2">
-          {listaFiltrada.map((alumno) => (
-            <TarjetaExpediente
-              key={alumno.id}
-              alumno={alumno}
-              seleccionado={seleccionado?.id === alumno.id}
-              onSeleccionar={setSeleccionado}
+        {/* Ticket 07: Buscador por nombre, selector de ordenación y filtro de aprobados */}
+        <div
+          className="box"
+          style={{
+            marginBottom: '1rem',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '0.85rem',
+            alignItems: 'end'
+          }}
+        >
+          <div>
+            <label htmlFor="buscar-expediente">Buscar alumno por nombre:</label>
+            <input
+              id="buscar-expediente"
+              type="search"
+              className="input"
+              placeholder="Ej.: Lucía, Marcos..."
+              value={busquedaNombre}
+              onChange={(e) => setBusquedaNombre(e.target.value)}
             />
-          ))}
+          </div>
+
+          <div>
+            <label htmlFor="ordenar-expedientes">Ordenar por:</label>
+            <select
+              id="ordenar-expedientes"
+              className="input"
+              value={orden}
+              onChange={(e) => setOrden(e.target.value)}
+            >
+              <option value="nota-desc">Nota (mayor a menor)</option>
+              <option value="nota-asc">Nota (menor a mayor)</option>
+              <option value="nombre-az">Nombre (A–Z)</option>
+            </select>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setSoloAprobados((prev) => !prev)}
+            >
+              {soloAprobados ? 'Mostrar todos los alumnos' : 'Solo aprobados (>= 5)'}
+            </button>
+
+            {seleccionado && (
+              <span className="pill">
+                Seleccionado: {seleccionado.nombre} (ID #{seleccionado.id})
+              </span>
+            )}
+          </div>
         </div>
+
+        {/* Ticket 07.3: Estado vacío claro si la búsqueda no devuelve resultados */}
+        {listaFiltrada.length === 0 ? (
+          <div className="box box-warn" style={{ textAlign: 'center', padding: '1.25rem' }}>
+            <p style={{ fontWeight: 600 }}>
+              No se encontraron expedientes con esos criterios
+            </p>
+          </div>
+        ) : (
+          <div className="grid-2">
+            {listaFiltrada.map((alumno) => (
+              <TarjetaExpediente
+                key={alumno.id}
+                alumno={alumno}
+                seleccionado={seleccionado?.id === alumno.id}
+                onSeleccionar={setSeleccionado}
+              />
+            ))}
+          </div>
+        )}
 
         <p className="file-hint">
           Archivo para mostrar en VS Code: <code className="code-inline">src/components/06_DemoIntegradora.jsx</code>
