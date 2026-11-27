@@ -2,6 +2,17 @@
 
 Proyecto educativo en **React 18 + Vite** diseñado para explicar paso a paso todas las características de **JSX (JavaScript XML)** directamente desde Visual Studio Code.
 
+- **Autor/a:** Noe CB
+- **Módulo:** Desarrollo de Interfaces (M10.2 JSX con React)
+- **Repositorio GitHub:** [https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-](https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-)
+- **Aplicación desplegada (Vercel):** *(pendiente de despliegue)*
+
+## Resumen de Mejoras Implementadas
+
+- **Ticket 01 — Identidad Corporativa y Selector de Tema (Claro / Oscuro):**
+  - Añadido botón en el `<header>` de `src/App.jsx` para alternar dinámicamente entre modo oscuro (`theme-dark`) y modo claro (`theme-light`) cambiando la clase CSS en el contenedor principal (`src/index.css`).
+  - Añadido un `<footer>` corporativo al final de la aplicación con el nombre completo, el módulo y el año actual calculado dinámicamente con JavaScript (`{new Date().getFullYear()}`).
+
 ## Puesta en marcha rápida (3 pasos)
 
 1. Abre esta carpeta en **Visual Studio Code**.

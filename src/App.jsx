@@ -21,39 +21,58 @@ const SECCIONES = [
 
 export default function App() {
   const [activa, setActiva] = useState('01');
+  const [modoOscuro, setModoOscuro] = useState(true);
 
   // Localizamos dinámicamente el componente a renderizar según la pestaña activa
   const seccionActual = SECCIONES.find((sec) => sec.id === activa);
   const ComponenteActivo = seccionActual.componente;
 
   return (
-    <div className="layout">
-      <header className="header">
-        <div>
-          <h1>M10.2. JSX (JavaScript XML) con React</h1>
-          <p>Demostración interactiva para exposición en clase · Abre los archivos de src/components/ en VS Code</p>
-        </div>
-        <span className="pill">React 18 + Vite</span>
-      </header>
+    <div className={`app-container ${modoOscuro ? 'theme-dark' : 'theme-light'}`}>
+      <div className="layout">
+        <header className="header">
+          <div>
+            <h1>M10.2. JSX (JavaScript XML) con React</h1>
+            <p>Demostración interactiva para exposición en clase · Abre los archivos de src/components/ en VS Code</p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <span className="pill">React 18 + Vite</span>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setModoOscuro((prev) => !prev)}
+            >
+              {modoOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro'}
+            </button>
+          </div>
+        </header>
 
-      {/* Navegación generada dinámicamente con .map() y key única */}
-      <nav className="tabs" aria-label="Temas de JSX">
-        {SECCIONES.map((sec) => (
-          <button
-            key={sec.id}
-            type="button"
-            className={`tab-btn ${activa === sec.id ? 'active' : ''}`}
-            onClick={() => setActiva(sec.id)}
-          >
-            {sec.titulo}
-          </button>
-        ))}
-      </nav>
+        {/* Navegación generada dinámicamente con .map() y key única */}
+        <nav className="tabs" aria-label="Temas de JSX">
+          {SECCIONES.map((sec) => (
+            <button
+              key={sec.id}
+              type="button"
+              className={`tab-btn ${activa === sec.id ? 'active' : ''}`}
+              onClick={() => setActiva(sec.id)}
+            >
+              {sec.titulo}
+            </button>
+          ))}
+        </nav>
 
-      {/* Renderizamos el componente seleccionado */}
-      <main>
-        <ComponenteActivo />
-      </main>
+        {/* Renderizamos el componente seleccionado */}
+        <main>
+          <ComponenteActivo />
+        </main>
+
+        {/* Ticket 01: Pie de página corporativo con año actual dinámico */}
+        <footer className="footer">
+          <p>
+            <strong>Noe CB</strong> · Módulo: <strong>Desarrollo de Interfaces (M10.2 JSX con React)</strong> · {new Date().getFullYear()}
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }
