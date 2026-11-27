@@ -1,6 +1,6 @@
-# M10.2. JSX con React — Proyecto de Demostración para el Aula
+# M10.2. JSX con React — Evolución de Aplicación React (JSX)
 
-Proyecto educativo en **React 18 + Vite** diseñado para explicar paso a paso todas las características de **JSX (JavaScript XML)** directamente desde Visual Studio Code.
+Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresarial a partir del backlog de mejoras del sprint.
 
 - **Autor/a:** Noe CB
 - **Módulo:** Desarrollo de Interfaces (M10.2 JSX con React)
@@ -15,27 +15,22 @@ Proyecto educativo en **React 18 + Vite** diseñado para explicar paso a paso to
 - **Ticket 02 — Validación Reactiva de Formulario:**
   - Vinculado el `<input id="campo-alumno" />` de `src/components/01_SintaxisYFragmentos.jsx` a un estado controlado con `useState`.
   - Añadida validación en tiempo real que muestra un mensaje de error en rojo con `role="alert"` cuando el campo tiene entre 1 y 2 caracteres, y un saludo personalizado (`"Bienvenido/a al portal, [Nombre]"`) cuando tiene 3 o más caracteres.
+- **Ticket 03 — Calculadora Fiscal con Descuentos e IVA Dinámico:**
+  - Añadido `<select>` en `src/components/02_ExpresionesYEstilos.jsx` para seleccionar el tipo de IVA: General (21%), Reducido (10%) y Superreducido (4%).
+  - Añadido campo numérico controlado para aplicar un descuento comercial (%) entre 0 y 50.
+  - Mostrado el desglose completo con 2 decimales (Precio Base, Importe Descontado, Base Imponible, Cuota de IVA y Total Final) y resaltado del precio final en verde mediante `style={{ ... }}` cuando el descuento es mayor que 0.
 
-## Puesta en marcha rápida (3 pasos)
+## Puesta en marcha rápida
 
-1. Abre esta carpeta en **Visual Studio Code**.
-2. Abre una terminal integrada (`Ctrl + ñ` o `Ctrl + \``) y ejecuta:
+1. Instalar dependencias:
    ```bash
    npm install
    ```
-3. Inicia el servidor de desarrollo:
+2. Iniciar el servidor de desarrollo:
    ```bash
    npm run dev
    ```
-   Se abrirá automáticamente en `http://localhost:5173`.
-
-## Guion sugerido para la exposición en clase
-
-Cada pestaña de la aplicación corresponde a un archivo numerado dentro de `src/components/`, con comentarios guiados (`[CLAVE EXPOSICIÓN]`):
-
-1. `01_SintaxisYFragmentos.jsx` — Nodo raíz único, Fragmentos (`<>...</>`), cierre obligatorio, `className`, `htmlFor` y componentes en Mayúscula.
-2. `02_ExpresionesYEstilos.jsx` — Llaves `{ }` (expresiones vs. sentencias), estilos en línea `style={{ }}` en `camelCase` y valores ignorados por React.
-3. `03_RenderizadoCondicional.jsx` — *Early return*, operador ternario (`? :`), operador `&&` y demostración en vivo de la **trampa del `0`**.
-4. `04_ListasYKeys.jsx` — Transformación de arrays con `.map()` y la importancia real de la prop `key` en el algoritmo de reconciliación.
-5. `05_EventosYSeguridadXSS.jsx` — Eventos `onClick={fn}` vs. `onClick={() => fn(arg)}` y demostración práctica de protección automática contra **XSS**.
-6. `06_DemoIntegradora.jsx` — Ejemplo completo integrando todas las reglas de JSX en un mini-panel de módulos.
+3. Generar build de producción:
+   ```bash
+   npm run build
+   ```
