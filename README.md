@@ -12,6 +12,9 @@ Proyecto educativo en **React 18 + Vite** diseñado para explicar paso a paso to
 - **Ticket 01 — Identidad Corporativa y Selector de Tema (Claro / Oscuro):**
   - Añadido botón en el `<header>` de `src/App.jsx` para alternar dinámicamente entre modo oscuro (`theme-dark`) y modo claro (`theme-light`) cambiando la clase CSS en el contenedor principal (`src/index.css`).
   - Añadido un `<footer>` corporativo al final de la aplicación con el nombre completo, el módulo y el año actual calculado dinámicamente con JavaScript (`{new Date().getFullYear()}`).
+- **Ticket 02 — Validación Reactiva de Formulario:**
+  - Vinculado el `<input id="campo-alumno" />` de `src/components/01_SintaxisYFragmentos.jsx` a un estado controlado con `useState`.
+  - Añadida validación en tiempo real que muestra un mensaje de error en rojo con `role="alert"` cuando el campo tiene entre 1 y 2 caracteres, y un saludo personalizado (`"Bienvenido/a al portal, [Nombre]"`) cuando tiene 3 o más caracteres.
 
 ## Puesta en marcha rápida (3 pasos)
 
