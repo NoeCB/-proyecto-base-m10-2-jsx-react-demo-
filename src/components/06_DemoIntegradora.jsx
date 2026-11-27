@@ -11,7 +11,7 @@ import { useState } from 'react';
 // - Comunicación mediante props y composición de componentes
 // ============================================================================
 
-const EXPEDIENTES = [
+const EXPEDIENTES_INICIALES = [
   { id: 101, nombre: 'Lucía Serrano', nota: 8.7, modulos: ['DI', 'PSP', 'AD'] },
   { id: 102, nombre: 'Marcos Vega', nota: 4.3, modulos: ['DI', 'SGE'] },
   { id: 103, nombre: 'Sofía Navarro', nota: 9.5, modulos: ['DI', 'PSP', 'AD', 'PMDM'] }
@@ -37,8 +37,8 @@ function TarjetaExpediente({ alumno, seleccionado, onSeleccionar }) {
 
       {alumno.modulos.length > 0 && (
         <div className="btn-row" style={{ marginTop: '0.6rem' }}>
-          {alumno.modulos.map((mod) => (
-            <span key={`${alumno.id}-${mod}`} className="code-inline">
+          {alumno.modulos.map((mod, idx) => (
+            <span key={`${alumno.id}-${mod}-${idx}`} className="code-inline">
               {mod}
             </span>
           ))}
@@ -55,15 +55,59 @@ function TarjetaExpediente({ alumno, seleccionado, onSeleccionar }) {
 }
 
 export default function DemoIntegradora() {
+  // Ticket 08.1: Convertir el array constante EXPEDIENTES en un estado gestionado con useState
+  const [expedientes, setExpedientes] = useState(EXPEDIENTES_INICIALES);
+
   const [soloAprobados, setSoloAprobados] = useState(false);
   const [busquedaNombre, setBusquedaNombre] = useState('');
   const [orden, setOrden] = useState('nota-desc');
   const [seleccionado, setSeleccionado] = useState(null);
 
+  // Ticket 08.2: Estados del formulario controlado (Nombre completo, Nota 0-10, Módulos separados por comas)
+  const [nuevoNombre, setNuevoNombre] = useState('');
+  const [nuevaNota, setNuevaNota] = useState('');
+  const [nuevosModulos, setNuevosModulos] = useState('');
+  const [errorFormulario, setErrorFormulario] = useState('');
+
+  // Ticket 08.3: Añadir el nuevo expediente con id único y limpiar los campos
+  const agregarExpediente = (e) => {
+    e.preventDefault();
+    const nombreLimpio = nuevoNombre.trim();
+    const notaNumerica = Number(nuevaNota);
+
+    if (!nombreLimpio) {
+      setErrorFormulario('El nombre completo es obligatorio.');
+      return;
+    }
+
+    if (nuevaNota === '' || Number.isNaN(notaNumerica) || notaNumerica < 0 || notaNumerica > 10) {
+      setErrorFormulario('La nota debe ser un número entre 0 y 10.');
+      return;
+    }
+
+    const modulosArray = nuevosModulos
+      .split(',')
+      .map((m) => m.trim().toUpperCase())
+      .filter(Boolean);
+
+    const nuevoAlumno = {
+      id: Date.now(),
+      nombre: nombreLimpio,
+      nota: Math.round(notaNumerica * 100) / 100,
+      modulos: modulosArray
+    };
+
+    setExpedientes((prev) => [...prev, nuevoAlumno]);
+    setNuevoNombre('');
+    setNuevaNota('');
+    setNuevosModulos('');
+    setErrorFormulario('');
+  };
+
   // Ticket 07.1 & 07.2: Filtrado por nombre (combinable con "Solo aprobados") y ordenación
   const termino = busquedaNombre.trim().toLowerCase();
 
-  const listaFiltrada = EXPEDIENTES
+  const listaFiltrada = expedientes
     .filter((a) => (soloAprobados ? a.nota >= 5 : true))
     .filter((a) => a.nombre.toLowerCase().includes(termino))
     .slice()
@@ -81,6 +125,75 @@ export default function DemoIntegradora() {
         <p className="subtitle">
           Composición de componentes reutilizables aplicando todas las reglas de JSX.
         </p>
+
+        {/* Ticket 08.2: Formulario controlado para dar de alta nuevos alumnos */}
+        <form
+          onSubmit={agregarExpediente}
+          className="box"
+          style={{ marginBottom: '1rem' }}
+        >
+          <h3 style={{ marginTop: 0 }}>Alta de Nuevo Expediente</h3>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '0.85rem'
+            }}
+          >
+            <div>
+              <label htmlFor="nuevo-nombre">Nombre completo *:</label>
+              <input
+                id="nuevo-nombre"
+                type="text"
+                className="input"
+                placeholder="Ej.: Carlos Mendoza"
+                required
+                value={nuevoNombre}
+                onChange={(e) => setNuevoNombre(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="nueva-nota">Nota (0 a 10) *:</label>
+              <input
+                id="nueva-nota"
+                type="number"
+                min="0"
+                max="10"
+                step="0.1"
+                className="input"
+                placeholder="Ej.: 7.5"
+                required
+                value={nuevaNota}
+                onChange={(e) => setNuevaNota(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="nuevos-modulos">Módulos (separados por comas):</label>
+              <input
+                id="nuevos-modulos"
+                type="text"
+                className="input"
+                placeholder="Ej.: DI, PSP, AD"
+                value={nuevosModulos}
+                onChange={(e) => setNuevosModulos(e.target.value)}
+              />
+            </div>
+          </div>
+
+          {errorFormulario && (
+            <p role="alert" style={{ color: '#ef4444', marginTop: '0.6rem', fontWeight: 600 }}>
+              ⚠️ {errorFormulario}
+            </p>
+          )}
+
+          <div className="btn-row">
+            <button type="submit" className="btn">
+              Añadir expediente
+            </button>
+          </div>
+        </form>
 
         {/* Ticket 07: Buscador por nombre, selector de ordenación y filtro de aprobados */}
         <div

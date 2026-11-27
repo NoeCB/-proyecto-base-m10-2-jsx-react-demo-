@@ -32,6 +32,9 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Ticket 07 — Buscador y Ordenación en el Panel de Expedientes:**
   - Añadido buscador de texto en `src/components/06_DemoIntegradora.jsx` para filtrar alumnos por nombre en combinación con el filtro `"Solo aprobados"`.
   - Añadido `<select>` de ordenación con las opciones: Nota (mayor a menor), Nota (menor a mayor) y Nombre (A–Z), además del estado vacío `"No se encontraron expedientes con esos criterios"`.
+- **Ticket 08 — Alta Dinámica de Nuevos Expedientes:**
+  - Convertida la lista de expedientes en un estado gestionado con `useState` en `src/components/06_DemoIntegradora.jsx`.
+  - Añadido formulario controlado con Nombre completo (obligatorio), Nota (0 a 10) y Módulos separados por comas, añadiendo el nuevo alumno al grid con un `id` único y limpiando el formulario al enviar.
 
 ## Puesta en marcha rápida
 
