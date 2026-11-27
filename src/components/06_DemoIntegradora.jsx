@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResumenKPIs from './ResumenKPIs.jsx';
 
 // ============================================================================
 // [CLAVE EXPOSICIÓN 6] DEMO INTEGRADORA DE TODAS LAS CARACTERÍSTICAS DE JSX
@@ -8,7 +9,7 @@ import { useState } from 'react';
 // - Expresiones JS { } y estilos en línea dinámicos style={{ }}
 // - Renderizado condicional (ternario + && booleano seguro)
 // - Listas con .map() y key única estable
-// - Comunicación mediante props y composición de componentes
+// - Comunicación mediante props y composición de componentes (<ResumenKPIs />)
 // ============================================================================
 
 const EXPEDIENTES_INICIALES = [
@@ -125,6 +126,9 @@ export default function DemoIntegradora() {
         <p className="subtitle">
           Composición de componentes reutilizables aplicando todas las reglas de JSX.
         </p>
+
+        {/* Ticket 09: Componente reutilizable de Cuadro de Mando (KPIs) actualizado dinámicamente */}
+        <ResumenKPIs alumnos={listaFiltrada} />
 
         {/* Ticket 08.2: Formulario controlado para dar de alta nuevos alumnos */}
         <form

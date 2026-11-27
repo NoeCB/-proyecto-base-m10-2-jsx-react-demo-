@@ -5,7 +5,7 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Autor/a:** Noe CB
 - **Módulo:** Desarrollo de Interfaces (M10.2 JSX con React)
 - **Repositorio GitHub:** [https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-](https://github.com/NoeCB/-proyecto-base-m10-2-jsx-react-demo-)
-- **Aplicación desplegada (Vercel):** *(pendiente de despliegue)*
+- **Aplicación desplegada (Vercel):** [https://proyecto-base-m10-2-jsx-react-demo-2trrqzb15.vercel.app/](https://proyecto-base-m10-2-jsx-react-demo-2trrqzb15.vercel.app/)
 
 ## Resumen de Mejoras Implementadas
 
@@ -35,6 +35,9 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Ticket 08 — Alta Dinámica de Nuevos Expedientes:**
   - Convertida la lista de expedientes en un estado gestionado con `useState` en `src/components/06_DemoIntegradora.jsx`.
   - Añadido formulario controlado con Nombre completo (obligatorio), Nota (0 a 10) y Módulos separados por comas, añadiendo el nuevo alumno al grid con un `id` único y limpiando el formulario al enviar.
+- **Ticket 09 — Componente Reutilizable de Cuadro de Mando (KPIs):**
+  - Creado el componente `<ResumenKPIs alumnos={...} />` en `src/components/ResumenKPIs.jsx` e integrado en `src/components/06_DemoIntegradora.jsx`.
+  - Muestra 3 tarjetas resumen calculadas dinámicamente sobre la lista actual: Total de alumnos, Nota media del grupo (2 decimales) y Porcentaje de aprobados (%), actualizándose automáticamente al añadir alumnos o aplicar filtros.
 
 ## Puesta en marcha rápida
 
