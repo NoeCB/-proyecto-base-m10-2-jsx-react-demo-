@@ -23,6 +23,9 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
   - Corregida la expresión `notificaciones && ...` por `notificaciones > 0 && ...` en `src/components/03_RenderizadoCondicional.jsx` para evitar que se pinte un `0` suelto en pantalla.
   - Añadido botón `"Marcar todas como leídas"` que reinicia el contador a `0` y permanece deshabilitado (`disabled={notificaciones === 0}`) cuando no hay avisos.
   - Mostrado el mensaje informativo `"Estás al día. No tienes notificaciones pendientes"` cuando `notificaciones === 0`.
+- **Ticket 05 — Buscador en Tiempo Real y Control de Duplicados:**
+  - Validación al dar de alta módulos en `src/components/04_ListasYKeys.jsx` para impedir nombres duplicados (sin distinguir mayúsculas de minúsculas), mostrando un aviso de error claro al usuario.
+  - Añadido campo de búsqueda que filtra los módulos en tiempo real por nombre o código y contador dinámico `"Mostrando X de Y módulos"`.
 
 ## Puesta en marcha rápida
 
