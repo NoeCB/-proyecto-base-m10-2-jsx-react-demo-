@@ -26,6 +26,9 @@ Proyecto en **React 18 + Vite** evolucionado con estándares de entorno empresar
 - **Ticket 05 — Buscador en Tiempo Real y Control de Duplicados:**
   - Validación al dar de alta módulos en `src/components/04_ListasYKeys.jsx` para impedir nombres duplicados (sin distinguir mayúsculas de minúsculas), mostrando un aviso de error claro al usuario.
   - Añadido campo de búsqueda que filtra los módulos en tiempo real por nombre o código y contador dinámico `"Mostrando X de Y módulos"`.
+- **Ticket 06 — Auditoría de Eventos y Banco de Pruebas XSS:**
+  - Sustituido el indicador único por un historial de los últimos 5 eventos en `src/components/05_EventosYSeguridadXSS.jsx` renderizado con `.map()` y `key` única.
+  - Añadido botón `"Limpiar historial"` y 3 botones de `"Cargar payload XSS de prueba"` con distintos vectores HTML/JS maliciosos para comprobar el escapado automático de JSX.
 
 ## Puesta en marcha rápida
 
